@@ -156,6 +156,11 @@ cmd-backtick = 'exec-and-forget /Applications/kitty.app/Contents/MacOS/kitten qu
 [mode.apps.binding]
 
 [[on-window-detected]]
+if.app-id = 'com.officecommun.search'
+if.during-aerospace-startup = true
+run = "move-node-to-workspace 2-dev"
+
+[[on-window-detected]]
 if.app-id = 'org.mozilla.firefox'
 if.during-aerospace-startup = true
 run = "move-node-to-workspace 2-dev"
