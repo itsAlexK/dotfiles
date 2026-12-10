@@ -62,7 +62,8 @@ brew install herdr
 brew install lua
 
 (git clone https://github.com/FelixKratz/SbarLua.git /tmp/SbarLua && cd /tmp/SbarLua/ && make install && rm -rf /tmp/SbarLua/)
-curl -L https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v2.0.30/sketchybar-app-font.ttf -o $HOME/Library/Fonts/sketchybar-app-font.ttf
+# keep on the same release as .config/sketchybar/helpers/icon_map.lua
+curl -L https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v3.0.45/sketchybar-app-font.ttf -o $HOME/Library/Fonts/sketchybar-app-font.ttf
 brew install --cask font-sf-pro
 
 # tiling manager
