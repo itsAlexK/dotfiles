@@ -119,7 +119,7 @@ alt-ctrl-cmd-e = 'resize height -100'
 alt-ctrl-1 = 'workspace 1-chat'
 alt-ctrl-2 = 'workspace 2-dev'
 alt-ctrl-3 = 'workspace 3-notes'
-alt-ctrl-4 = 'workspace 4-reading'
+alt-ctrl-4 = 'workspace 4-agents'
 alt-ctrl-5 = 'workspace 5-alt'
 alt-ctrl-6 = 'workspace 6-video'
 alt-ctrl-7 = 'workspace 7'
@@ -129,7 +129,7 @@ alt-ctrl-8 = 'workspace 8'
 alt-ctrl-cmd-1 = 'move-node-to-workspace 1-chat'
 alt-ctrl-cmd-2 = 'move-node-to-workspace 2-dev'
 alt-ctrl-cmd-3 = 'move-node-to-workspace 3-notes'
-alt-ctrl-cmd-4 = 'move-node-to-workspace 4-reading'
+alt-ctrl-cmd-4 = 'move-node-to-workspace 4-agents'
 alt-ctrl-cmd-5 = 'move-node-to-workspace 5-alt'
 alt-ctrl-cmd-6 = 'move-node-to-workspace 6-video'
 alt-ctrl-cmd-7 = 'move-node-to-workspace 7'
@@ -252,10 +252,6 @@ run= [
 
 
 [[on-window-detected]]
-if.app-id = 'dev.herdr.app'
-run = "move-node-to-workspace 3-notes"
-
-[[on-window-detected]]
 if.app-id = 'com.omnigroup.OmniFocus4'
 run = "move-node-to-workspace 3-notes"
 
@@ -266,6 +262,40 @@ run = "move-node-to-workspace 3-notes"
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
 run = "move-node-to-workspace 3-notes"
+
+# 4-agents: agent apps. No during-aerospace-startup flag, so every new
+# window of these apps lands here, not only the ones open at startup.
+[[on-window-detected]]
+if.app-id = 'dev.herdr.app' # Herdr
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.amazon.agentspaces-desktop' # AgentSpaces Desktop
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.amazon.kiro.crew' # Kiro Crew
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.meta.endo' # Muse (Meta)
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop' # Claude
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.openai.codex' # ChatGPT (the unified app with Codex)
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.openai.chat' # ChatGPT Classic
+run = "move-node-to-workspace 4-agents"
+
+[[on-window-detected]]
+if.app-id = 'com.amazon.QuickWork.mac' # Amazon Quick
+run = "move-node-to-workspace 4-agents"
 
 [[on-window-detected]]
 if.app-id = 'com.tinyspeck.slackmacgap'
@@ -339,7 +369,7 @@ run = "move-node-to-workspace 6-video"
 1-chat = ['Built-in Retina Display']
 2-dev = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'LF32TU87', 'DELL U3415W', 'Built-in Retina Display']
 3-notes = ['DELL P2725DE \(2\)', 'T27h-30 \(2\)', 'LEN P32p-20', 'V3L6W', 'DELL U3421WE', 'DELL U3415W', 'Built-in Retina Display']
-4-reading = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'Built-in Retina Display']
+4-agents = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'Built-in Retina Display']
 5-alt = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'Built-in Retina Display']
 6-video = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'Built-in Retina Display']
 7 = ['DELL P2725DE \(1\)', 'T27h-30 \(1\)', 'LEN P32p-20', 'DELL U3421WE', 'Built-in Retina Display']

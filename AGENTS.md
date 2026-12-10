@@ -95,9 +95,9 @@ Two layers work together:
 ## Window management
 
 **AeroSpace** (`.aerospace.toml`):
-- Workspaces: 1-chat, 2-dev, 3-notes, 4-reading, 5-alt, 6-video, 7, 8
+- Workspaces: 1-chat, 2-dev, 3-notes, 4-agents, 5-alt, 6-video, 7, 8
 - Focus: `alt-ctrl-{a,s,d,w}` | Swap: `alt-ctrl-cmd-{a,s,d,w}` | Switch workspace: `alt-ctrl-{1-8}`
-- Auto-assigns Firefox→2-dev, Slack→1-chat, Obsidian→3-notes, etc.
+- Auto-assigns Firefox→2-dev, Slack→1-chat, Obsidian→3-notes, agent apps (Herdr, AgentSpaces, Kiro Crew, Muse, Claude, ChatGPT, Amazon Quick)→4-agents, etc.
 - Launches sketchybar and borders on start
 
 ## Git conventions
