@@ -89,7 +89,7 @@ cmd-alt-h = [] # Disable "hide others"
 alt-ctrl-cmd-f = 'fullscreen'
 alt-ctrl-f = 'layout accordion tiles'
 alt-ctrl-slash = 'layout accordion horizontal vertical'
-alt-ctrl-enter = 'flatten-workspace-tree'
+alt-ctrl-enter = ['flatten-workspace-tree', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
 alt-ctrl-space = 'balance-sizes'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
@@ -99,15 +99,15 @@ alt-ctrl-w = 'focus up --boundaries workspace --boundaries-action stop'
 alt-ctrl-d = 'focus right --boundaries workspace --boundaries-action stop'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move
-alt-ctrl-cmd-a = 'swap left'
-alt-ctrl-cmd-s = 'swap down'
-alt-ctrl-cmd-w = 'swap up'
-alt-ctrl-cmd-d = 'swap right'
+alt-ctrl-cmd-a = ['swap left', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-s = ['swap down', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-w = ['swap up', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-d = ['swap right', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
 
-alt-ctrl-h = 'join-with left'
-alt-ctrl-j = 'join-with down'
-alt-ctrl-k = 'join-with up'
-alt-ctrl-l = 'join-with right'
+alt-ctrl-h = ['join-with left', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-j = ['join-with down', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-k = ['join-with up', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-l = ['join-with right', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
 alt-ctrl-q = 'resize width +100'
@@ -126,14 +126,14 @@ alt-ctrl-7 = 'workspace 7'
 alt-ctrl-8 = 'workspace 8'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-alt-ctrl-cmd-1 = 'move-node-to-workspace 1-chat'
-alt-ctrl-cmd-2 = 'move-node-to-workspace 2-dev'
-alt-ctrl-cmd-3 = 'move-node-to-workspace 3-notes'
-alt-ctrl-cmd-4 = 'move-node-to-workspace 4-agents'
-alt-ctrl-cmd-5 = 'move-node-to-workspace 5-alt'
-alt-ctrl-cmd-6 = 'move-node-to-workspace 6-video'
-alt-ctrl-cmd-7 = 'move-node-to-workspace 7'
-alt-ctrl-cmd-8 = 'move-node-to-workspace 8'
+alt-ctrl-cmd-1 = ['move-node-to-workspace 1-chat', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-2 = ['move-node-to-workspace 2-dev', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-3 = ['move-node-to-workspace 3-notes', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-4 = ['move-node-to-workspace 4-agents', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-5 = ['move-node-to-workspace 5-alt', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-6 = ['move-node-to-workspace 6-video', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-7 = ['move-node-to-workspace 7', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
+alt-ctrl-cmd-8 = ['move-node-to-workspace 8', 'exec-and-forget sketchybar --trigger aerospace_windows_change']
 
 # alt-ctrl-space = 'workspace --wrap-around next'
 # alt-tab = 'workspace --wrap-around next'

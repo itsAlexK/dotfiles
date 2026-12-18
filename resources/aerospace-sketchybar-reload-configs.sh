@@ -59,6 +59,16 @@ elif command -v python3 >/dev/null 2>&1; then
   AEROSPACE="$AEROSPACE" python3 "$SCRIPT_DIR/aerospace-apply-placement.py"
 fi
 
+# Seed sketchybar's per-workspace window order cache before the bar starts:
+# hidden workspaces' frames are only observable while they are visible, so the
+# helper briefly visits any hidden multi-window workspace that isn't cached yet.
+ORDER_HELPER="$SCRIPT_DIR/../.config/sketchybar/helpers/workspace_order.py"
+if [ -x /opt/homebrew/bin/python3 ]; then
+  AEROSPACE="$AEROSPACE" /opt/homebrew/bin/python3 "$ORDER_HELPER" --seed >/dev/null 2>&1 || true
+elif command -v python3 >/dev/null 2>&1; then
+  AEROSPACE="$AEROSPACE" python3 "$ORDER_HELPER" --seed >/dev/null 2>&1 || true
+fi
+
 if ! pgrep -x sketchybar >/dev/null; then
   "$SKETCHYBAR" >/dev/null 2>&1 &
 fi

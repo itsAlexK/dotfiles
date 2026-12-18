@@ -9,16 +9,26 @@ local query_workspaces =
 local root = sbar.add("item", {
 	drawing = false,
 })
+sbar.add("event", "aerospace_windows_change")
 local workspaces = {}
 
+local windows_request_id = 0
+
 local function withWindows(f)
+	windows_request_id = windows_request_id + 1
+	local request_id = windows_request_id
 	local open_windows = {}
-	local get_windows = "aerospace list-windows --monitor all --format '%{workspace}%{app-name}' --json"
+	-- list-windows is sorted alphabetically by app name; workspace_order.py
+	-- returns windows in the AeroSpace workspace-tree (DFS) order instead.
+	local get_windows = "[ -x /opt/homebrew/bin/python3 ] && /opt/homebrew/bin/python3 helpers/workspace_order.py || python3 helpers/workspace_order.py"
 	-- appkit screen id doesn't match sketchybar screen id ... using screen id works at work ..
 	local query_visible_workspaces =
 		"aerospace list-workspaces --visible --monitor all --format '%{workspace}%{monitor-appkit-nsscreen-screens-id}%{monitor-id}' --json"
 	local get_focus_workspaces = "aerospace list-workspaces --focused"
 	sbar.exec(get_windows, function(workspace_and_windows)
+		if request_id ~= windows_request_id then
+			return
+		end
 		for _, entry in ipairs(workspace_and_windows) do
 			local workspace_index = entry.workspace
 			local app = entry["app-name"]
@@ -29,6 +39,9 @@ local function withWindows(f)
 		end
 		sbar.exec(get_focus_workspaces, function(focused_workspaces)
 			sbar.exec(query_visible_workspaces, function(visible_workspaces)
+				if request_id ~= windows_request_id then
+					return
+				end
 				local args = {
 					open_windows = open_windows,
 					focused_workspaces = focused_workspaces,
@@ -212,6 +225,10 @@ sbar.exec(query_workspaces, function(workspaces_and_monitors)
 
 	-- Subscribe to window creation/destruction events
 	root:subscribe("aerospace_workspace_change", function()
+		updateWindows()
+	end)
+
+	root:subscribe("aerospace_windows_change", function()
 		updateWindows()
 	end)
 
